@@ -1,0 +1,11 @@
+.venv/
+data/
+data-external/
+runs/
+__pycache__/
+.pytest_cache/
+*.pt
+.cache/
+
+# contains dataset images without a clear license
+original/

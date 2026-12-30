@@ -1,0 +1,32 @@
+[project]
+name = "skin-lesion-classifier-revisited"
+version = "0.1.0"
+description = "A 2022 skin lesion classifier, audited and rebuilt with a fair evaluation"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "pillow",
+    "scikit-learn",
+    "matplotlib",
+    "opencv-python-headless>=5.1.0.95",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+cache-dir = "./.cache/uv"
+
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }
+torchvision = { index = "pytorch-cu126" }
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
